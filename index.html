@@ -3,7 +3,7 @@
 <head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MEBA CAPITAL · Market Dashboard TV v2.2</title>
+<title>MEBA CAPITAL · Market Dashboard TV v2.3</title>
 <style>
 :root{--bg:#07101c;--panel:#0f1b2b;--panel2:#13233a;--line:#22364d;--txt:#eef3f8;--muted:#93a4b8;--gold:#d6bf6e;--up:#2ecc71;--down:#ff5c5c}
 *{box-sizing:border-box}
@@ -128,7 +128,7 @@ footer{display:flex;justify-content:space-between;font-size:1.2vh;color:#6f8399}
 
   <footer>
     <span>Kurse: TradingView-Widgets · Aktien Echtzeit über gettex · DAX/Euro Stoxx im Tagesverlauf als CFD-Kurs · Nachrichten: Quelle tagesschau.de</span>
-    <span>MEBA CAPITAL · Dashboard v2.2 · Informationszwecke · Keine Anlageempfehlung</span>
+    <span>MEBA CAPITAL · Dashboard v2.3 · Informationszwecke · Keine Anlageempfehlung</span>
   </footer>
 </div>
 
@@ -233,10 +233,12 @@ footer{display:flex;justify-content:space-between;font-size:1.2vh;color:#6f8399}
   function rel(d){var min=Math.round((Date.now()-d.getTime())/60000);if(min<1)return 'gerade eben';if(min<60)return 'vor '+min+' Min.';var h=Math.floor(min/60);if(h<24)return 'vor '+h+' Std.';return d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'});}
   function hhmm(d){return pad(d.getHours())+':'+pad(d.getMinutes());}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function safeLink(u){try{var a=new URL(u);return (a.protocol==='https:'||a.protocol==='http:')?a.href:'';}catch(e){return '';}}
+  function openArticle(u){var link=safeLink(u);if(link)window.location.assign(link);}
   function render(){
     document.getElementById('newslist').innerHTML=items.slice(0,LIST_N).map(function(x,i){
       var isNew=(Date.now()-x.date.getTime())<3600000;
-      return '<li data-i="'+i+'"><div class="tm"><b>'+hhmm(x.date)+'</b>'+rel(x.date)+'</div><div class="h">'+esc(x.title)+(isNew?'<span class="fresh">NEU</span>':'')+'</div></li>';
+      return '<li data-i="'+i+'"'+(safeLink(x.link)?' data-link="1" tabindex="0" role="link" aria-label="Artikel öffnen: '+esc(x.title)+'"':'')+'><div class="tm"><b>'+hhmm(x.date)+'</b>'+rel(x.date)+'</div><div class="h">'+esc(x.title)+(isNew?'<span class="fresh">NEU</span>':'')+'</div></li>';
     }).join('');
     showTop();
   }
@@ -246,9 +248,17 @@ footer{display:flex;justify-content:space-between;font-size:1.2vh;color:#6f8399}
     document.getElementById('toptag').textContent='Top-Thema '+(rotIdx+1)+'/'+n+' · '+hhmm(x.date)+' Uhr · '+rel(x.date);
     document.getElementById('toptitle').textContent=x.title;
     document.getElementById('topdesc').textContent=x.desc;
+    var top=document.querySelector('.top');
+    if(safeLink(x.link)){top.setAttribute('data-link','1');top.setAttribute('tabindex','0');top.setAttribute('role','link');top.setAttribute('aria-label','Artikel öffnen: '+x.title);}
+    else{top.removeAttribute('data-link');top.removeAttribute('tabindex');top.removeAttribute('role');top.removeAttribute('aria-label');}
     Array.prototype.forEach.call(document.querySelectorAll('#newslist li'),function(li){li.classList.toggle('active',+li.getAttribute('data-i')===rotIdx);});
     var bar=document.getElementById('topbar'); bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run');
   }
+  document.getElementById('newslist').addEventListener('click',function(e){var li=e.target.closest('li[data-i]');if(li&&items[+li.getAttribute('data-i')])openArticle(items[+li.getAttribute('data-i')].link);});
+  document.getElementById('newslist').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){var li=e.target.closest('li[data-i]');if(li&&items[+li.getAttribute('data-i')]){e.preventDefault();openArticle(items[+li.getAttribute('data-i')].link);}}});
+  var topCard=document.querySelector('.top');
+  topCard.addEventListener('click',function(){if(items[rotIdx])openArticle(items[rotIdx].link);});
+  topCard.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&items[rotIdx]){e.preventDefault();openArticle(items[rotIdx].link);}});
   function startRotation(){if(rotTimer)clearInterval(rotTimer);rotTimer=setInterval(function(){rotIdx++;showTop();},15000);}
   function refreshNews(){
     var meta=document.getElementById('newsmeta');
