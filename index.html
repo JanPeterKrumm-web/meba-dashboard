@@ -3,7 +3,7 @@
 <head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MEBA CAPITAL · Market Dashboard TV v2.10</title>
+<title>MEBA CAPITAL · Market Dashboard TV v2.19</title>
 <style>
 :root{--bg:#07101c;--panel:#0f1b2b;--panel2:#13233a;--line:#22364d;--txt:#eef3f8;--muted:#93a4b8;--gold:#d6bf6e;--up:#2ecc71;--down:#ff5c5c}
 *{box-sizing:border-box}
@@ -102,28 +102,21 @@ footer{display:flex;justify-content:space-between;font-size:1.2vh;color:#6f8399}
     </div>
   </header>
 
-  <div class="ticker"><div class="ticker-main" id="w-ticker"></div><div class="yield-box"><div class="yl">Bund 10 J.</div><div class="yv" id="yield-de">…</div><div class="ys" id="yield-de-s">wird geladen</div></div><div class="yield-box"><div class="yl">US 10 J.</div><div class="yv" id="yield-us">…</div><div class="ys" id="yield-us-s">wird geladen</div></div></div>
+  <div class="ticker"><div class="ticker-main" id="w-ticker"></div><div class="yield-box"><div class="yl">Bund 10 J.</div><div class="yv" id="yield-de">…</div><div class="ys" id="yield-de-s">wird geladen</div></div><div class="yield-box"><div class="yl" id="fg-l">Fear &amp; Greed</div><div class="yv" id="fg">…</div><div class="ys" id="fg-s">wird geladen</div></div></div>
 
   <main class="grid">
     <section class="card minis">
       <h2>Märkte heute <span>Tagesverlauf · Kurs · Veränderung zum Vortag</span></h2>
       <div class="body"><div class="minigrid">
-        <div class="mini"><span class="mlabel">DAX</span><div id="m1" style="height:100%"></div></div><div class="mini"><span class="mlabel">Euro Stoxx 50</span><div id="m2" style="height:100%"></div></div><div class="mini"><span class="mlabel">S&amp;P 500</span><div id="m3" style="height:100%"></div></div>
-        <div class="mini"><span class="mlabel">Nasdaq Composite</span><div id="m4" style="height:100%"></div></div><div class="mini"><span class="mlabel">Gold</span><div id="m5" style="height:100%"></div></div><div class="mini"><span class="mlabel">EUR/USD</span><div id="m6" style="height:100%"></div></div>
+        <div class="mini"><span class="mlabel">DAX</span><div id="m1" style="height:100%"></div></div><div class="mini"><span class="mlabel">Euro Stoxx 50</span><div id="m2" style="height:100%"></div></div><div class="mini"><span class="mlabel">Gold</span><div id="m3" style="height:100%"></div></div>
+        <div class="mini"><span class="mlabel">Nasdaq 100</span><div id="m4" style="height:100%"></div></div><div class="mini"><span class="mlabel">S&amp;P 500</span><div id="m5" style="height:100%"></div></div><div class="mini"><span class="mlabel">Bitcoin</span><div id="m6" style="height:100%"></div></div>
       </div></div>
     </section>
 
     <section class="card trend">
-      <h2>Markttrend-Ampel <span>Wochenbasis · mittelfristig</span></h2>
-      <div class="body"><div class="gauges">
-        <div class="gaugerow">
-          <div class="gauge"><div class="lbl">DAX<small>Deutschland</small></div><div class="fit" data-w="340" data-h="330"><div class="inner" id="g1"></div></div></div>
-          <div class="gauge"><div class="lbl">S&amp;P 500<small>USA · gemessen am ETF SPY</small></div><div class="fit" data-w="340" data-h="330"><div class="inner" id="g2"></div></div></div>
-        </div>
-        <div class="legend">Die Ampel fasst gleitende Durchschnitte und Oszillatoren zusammen:
-          <b class="k">Kauf</b> = Aufwärtstrend intakt · <b class="n">Neutral</b> = Seitwärtsphase · <b class="v">Verkauf</b> = Abwärtstrend. Technisches Stimmungsbild, keine Prognose.</div>
-      </div></div>
-    </section>
+        <h2>DAX-Heatmap <span>alle 40 Werte · Veränderung heute · Größe = Börsenwert</span></h2>
+        <div class="body"><div id="hot" style="height:100%"></div></div>
+      </section>
 
     <section class="card movers">
       <h2>DAX-Schwergewichte <span>Echtzeitkurse gettex · Veränderung zum Vortag</span></h2>
@@ -143,8 +136,8 @@ footer{display:flex;justify-content:space-between;font-size:1.2vh;color:#6f8399}
   </main>
 
   <footer>
-    <span>Kurse: TradingView-Widgets · Nasdaq Comp./US-Zins: Yahoo Finance · Bund: Bundesbank · Aktien Echtzeit über gettex · DAX/Euro Stoxx im Tagesverlauf als CFD-Kurs · Nachrichten: Tagesschau · Handelsblatt · DER AKTIONÄR</span>
-    <span>MEBA CAPITAL · Dashboard v2.10 · Informationszwecke · Keine Anlageempfehlung</span>
+    <span>Kurse: TradingView-Widgets · Bund: Bundesbank · Fear &amp; Greed: CNN bzw. alternative.me · Aktien Echtzeit über gettex · DAX/Euro Stoxx im Tagesverlauf als CFD-Kurs · Nachrichten: Tagesschau · Handelsblatt · DER AKTIONÄR</span>
+    <span>MEBA CAPITAL · Dashboard v2.19 · Informationszwecke · Keine Anlageempfehlung</span>
   </footer>
 </div>
 
@@ -171,18 +164,67 @@ footer{display:flex;justify-content:space-between;font-size:1.2vh;color:#6f8399}
     {proName:'OANDA:UK100GBP',title:'FTSE 100'},
     {proName:'TVC:SILVER',title:'Silber'},
     {proName:'TVC:UKOIL',title:'Öl Brent'},
-    {proName:'BITSTAMP:BTCUSD',title:'Bitcoin'},
-    {proName:'FX:EURCHF',title:'EUR/CHF'}
+    {proName:'FX:EURUSD',title:'EUR/USD'},
+    {proName:'FX:EURCHF',title:'EUR/CHF'},
+      {proName:'GETTEX:ADS',title:'Adidas'},
+      {proName:'GETTEX:AIR',title:'Airbus'},
+      {proName:'GETTEX:ALV',title:'Allianz'},
+      {proName:'GETTEX:BAS',title:'BASF'},
+      {proName:'GETTEX:BAYN',title:'Bayer'},
+      {proName:'GETTEX:BEI',title:'Beiersdorf'},
+      {proName:'GETTEX:BMW',title:'BMW'},
+      {proName:'GETTEX:BNR',title:'Brenntag'},
+      {proName:'GETTEX:CBK',title:'Commerzbank'},
+      {proName:'GETTEX:CON',title:'Continental'},
+      {proName:'GETTEX:DTG',title:'Daimler Truck'},
+      {proName:'GETTEX:DBK',title:'Deutsche Bank'},
+      {proName:'GETTEX:DB1',title:'Deutsche Börse'},
+      {proName:'GETTEX:DHL',title:'DHL Group'},
+      {proName:'GETTEX:DTE',title:'Dt. Telekom'},
+      {proName:'GETTEX:EOAN',title:'E.ON'},
+      {proName:'GETTEX:FRE',title:'Fresenius'},
+      {proName:'GETTEX:FME',title:'Fresenius Med. Care'},
+      {proName:'GETTEX:G1A',title:'GEA'},
+      {proName:'GETTEX:HNR1',title:'Hannover Rück'},
+      {proName:'GETTEX:HEI',title:'Heidelberg Materials'},
+      {proName:'GETTEX:HEN3',title:'Henkel'},
+      {proName:'GETTEX:IFX',title:'Infineon'},
+      {proName:'GETTEX:MBG',title:'Mercedes-Benz'},
+      {proName:'GETTEX:MRK',title:'Merck'},
+      {proName:'GETTEX:MTX',title:'MTU Aero'},
+      {proName:'GETTEX:MUV2',title:'Münchener Rück'},
+      {proName:'GETTEX:PAH3',title:'Porsche SE'},
+      {proName:'GETTEX:QIA',title:'Qiagen'},
+      {proName:'GETTEX:RHM',title:'Rheinmetall'},
+      {proName:'GETTEX:RWE',title:'RWE'},
+      {proName:'GETTEX:SAP',title:'SAP'},
+      {proName:'GETTEX:G24',title:'Scout24'},
+      {proName:'GETTEX:SIE',title:'Siemens'},
+      {proName:'GETTEX:ENR',title:'Siemens Energy'},
+      {proName:'GETTEX:SHL',title:'Siemens Healthineers'},
+      {proName:'GETTEX:SY1',title:'Symrise'},
+      {proName:'GETTEX:VOW3',title:'Volkswagen'},
+      {proName:'GETTEX:VNA',title:'Vonovia'},
+      {proName:'GETTEX:ZAL',title:'Zalando'},
+      {proName:'NASDAQ:NVDA',title:'Nvidia'},
+      {proName:'NASDAQ:AAPL',title:'Apple'},
+      {proName:'NASDAQ:MSFT',title:'Microsoft'},
+      {proName:'NASDAQ:AMZN',title:'Amazon'},
+      {proName:'NYSE:JPM',title:'JPMorgan'},
+      {proName:'NYSE:V',title:'Visa'},
+      {proName:'NASDAQ:WMT',title:'Walmart'},
+      {proName:'NYSE:JNJ',title:'Johnson & Johnson'},
+      {proName:'NYSE:PG',title:'Procter & Gamble'},
+      {proName:'NYSE:HD',title:'Home Depot'}
   ]}));
 
-  [['m1','OANDA:DE30EUR'],['m2','OANDA:EU50EUR'],['m3','FOREXCOM:SPXUSD'],
-   ['m5','TVC:GOLD'],['m6','FX:EURUSD']].forEach(function(x){
+  [['m1','OANDA:DE30EUR'],['m2','OANDA:EU50EUR'],['m3','TVC:GOLD'],['m4','FOREXCOM:NSXUSD'],
+   ['m5','FOREXCOM:SPXUSD'],['m6','BITSTAMP:BTCUSD']].forEach(function(x){
     widget(x[0],'mini-symbol-overview',m({symbol:x[1],width:'100%',height:'100%',dateRange:'1D',autosize:true,chartOnly:false,noTimeScale:false}));
   });
 
   function gauge(id,sym){ widget(id,'technical-analysis',m({symbol:sym,interval:'1W',width:340,height:330,showIntervalTabs:false,displayMode:'single'})); }
-  gauge('g1','XETR:DAX');
-  gauge('g2','AMEX:SPY');
+  widget('hot','stock-heatmap',m({dataSource:'DAX',exchanges:[],grouping:'no_group',blockSize:'market_cap_basic',blockColor:'change',symbolUrl:'',hasTopBar:false,isDataSetEnabled:false,isZoomEnabled:false,hasSymbolTooltip:false,isMonoSize:false,width:'100%',height:'100%'}));
 
   /* DAX-Schwergewichte – Kurse von gettex (im Widget Echtzeit; Xetra liefert im Widget nur Schlusskurse vom Vortag) */
   var stocks=[['GETTEX:SAP','SAP'],['GETTEX:SIE','Siemens'],['GETTEX:ALV','Allianz'],['GETTEX:DTE','Dt. Telekom'],['GETTEX:AIR','Airbus'],
@@ -355,8 +397,33 @@ footer{display:flex;justify-content:space-between;font-size:1.2vh;color:#6f8399}
       setYield('yield-de',last[1],prev?last[1]-prev[1]:null,'Bundesbank · Stand '+dt[2]+'.'+dt[1]+'.');
     }).catch(function(){loadBund(i+1);});
   }
-  loadComposite(); loadUS(); loadBund();
-  setInterval(function(){loadComposite();loadUS();},5*60000); setInterval(function(){loadBund();},60*60000);
+  loadBund();
+
+    /* v2.15: Fear & Greed Index – CNN (Aktienmarkt), Ersatz: alternative.me (Krypto, klar gekennzeichnet) */
+    var FGDE={'extreme fear':'Extreme Angst','fear':'Angst','neutral':'Neutral','greed':'Gier','extreme greed':'Extreme Gier'};
+    function fgColor(v){return v<25?'#ff5c5c':v<45?'#ff9f43':v<=55?'var(--txt)':v<=75?'#7bd88f':'#2ecc71';}
+    function fgShow(label,v,txt,src){
+      v=Math.round(v);
+      document.getElementById('fg-l').textContent=label;
+      document.getElementById('fg').innerHTML='<span style="color:'+fgColor(v)+'">'+v+'</span> <span style="font-size:1.3vh;color:'+fgColor(v)+'">'+esc(FGDE[String(txt).toLowerCase()]||txt)+'</span>';
+      document.getElementById('fg-s').textContent=src;
+    }
+    function fgCrypto(){
+      return fetch('https://api.alternative.me/fng/?limit=1',{signal:timeout(9000)}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
+        var d=j.data[0]; fgShow('F&G Krypto',+d.value,d.value_classification,'alternative.me · Bitcoin-Markt');
+      });
+    }
+    function loadFG(){
+      var cnn='https://production.dataviz.cnn.io/index/fearandgreed/graphdata';
+      fetch(cnn,{signal:timeout(9000)}).then(function(r){if(!r.ok)throw 0;return r.text();}).catch(function(){return proxied(cnn);}).then(function(t){
+        var f=JSON.parse(t).fear_and_greed; if(!(f&&f.score>=0))throw 0;
+        fgShow('F&G Aktien',f.score,f.rating,'CNN · Vortag '+Math.round(f.previous_close));
+      }).catch(function(){
+        return fgCrypto().catch(function(){document.getElementById('fg').textContent='–';document.getElementById('fg-s').textContent='nicht abrufbar';});
+      });
+    }
+    loadFG(); setInterval(loadFG,30*60000);
+  setInterval(function(){loadBund();},60*60000);
   refreshNews(); setInterval(refreshNews,10*60000);
   setInterval(function(){if(items.length)render();},60000);
 
